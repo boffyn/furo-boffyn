@@ -1,0 +1,192 @@
+body {
+  --font-stack: ABeeZee, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji;
+  --font-stack--headings: Caprasimo, Georgia, serif;
+  --boffyn-orange: #e8842c;
+  --boffyn-brown: #5b3a1b;
+  --boffyn-brown-dark: #3a2a12;
+  --boffyn-beige: #f3e6c4;
+  --boffyn-yellow: #f3d46a;
+  --boffyn-radius: 0.75rem;
+  --boffyn-max-width: 74rem;
+  --boffyn-gap: 1.5rem;
+  --color-brand-primary: var(--boffyn-brown);
+  --color-brand-content: var(--boffyn-orange);
+}
+
+boffyn-header {
+  display: grid;
+  grid-template-columns:
+    [full-start] 1fr [content-start] min(var(--boffyn-max-width), calc(100% - 4rem)) [content-end] 1fr [full-end];
+  box-sizing: border-box;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  header {
+    grid-column: full;
+    display: grid;
+    grid-template-columns: subgrid;
+    position: relative;
+    z-index: 100;
+    background: var(--boffyn-brown);
+    border-bottom: 3px solid var(--boffyn-brown-dark);
+    color: var(--boffyn-beige);
+    font-family: var(--font-stack--headings);
+    font-weight: 400;
+    line-height: 1.75;
+
+    & > div {
+      grid-column: content;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--boffyn-gap);
+      padding: 0.75rem 0;
+      font-size: 1.25rem;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-stack--headings);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.2;
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      img {
+        display: block;
+        height: 40px;
+        width: auto;
+      }
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: var(--boffyn-gap);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      margin: 0;
+      padding: 0;
+    }
+
+    a,
+    a:visited {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--boffyn-beige);
+      text-decoration: none;
+      transition: color 0.15s, border-color 0.15s;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--boffyn-orange);
+      }
+
+      &.active {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.3em;
+      }
+
+      &.btn--outline {
+        padding: 0.1rem 0.75rem;
+        border: 1px solid color-mix(in srgb, var(--boffyn-beige) 40%, transparent);
+        border-radius: 0.4rem;
+        font-size: 1rem;
+
+        &:hover,
+        &:focus-visible {
+          border-color: var(--boffyn-orange);
+        }
+      }
+    }
+
+    .nav-toggle,
+    .menu-burger {
+      display: none;
+    }
+  }
+}
+
+.sidebar-brand-text {
+  font-family: var(--font-stack--headings);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--boffyn-yellow) 60%, transparent);
+}
+
+@media (max-width: 48rem) {
+  boffyn-header {
+    grid-template-columns:
+      [full-start] var(--boffyn-gap) [content-start] 1fr [content-end] var(--boffyn-gap) [full-end];
+
+    header {
+      .menu-burger {
+        display: flex;
+        width: 2.75rem;
+        height: 2.75rem;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3125rem;
+        border-radius: var(--boffyn-radius);
+        cursor: pointer;
+        flex-shrink: 0;
+
+        & span {
+          display: block;
+          width: 1.125rem;
+          height: 0.125rem;
+          background: var(--boffyn-beige);
+          border-radius: 0.125rem;
+        }
+      }
+
+      & > div nav {
+        display: none;
+      }
+
+      .nav-toggle:checked + div {
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        background: var(--boffyn-brown);
+        padding: 0.75rem var(--boffyn-gap);
+        flex-wrap: wrap;
+        align-content: flex-start;
+
+        nav {
+          display: flex;
+          flex-direction: column;
+          order: 3;
+          width: 100%;
+          font-size: 1.5rem;
+
+          ul {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+            width: 100%;
+            margin-top: var(--boffyn-gap);
+          }
+        }
+      }
+    }
+  }
+}
